@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ウエケン謹製・超科学おみくじ2027</title>
+<meta name="description" content="今年の運勢を、いざ実験。上田後郎研究室の超科学おみくじ。出現確率は公開しています。">
+<link rel="icon" href="./favicon.png">
+<meta property="og:title" content="ウエケン謹製・超科学おみくじ2027">
+<meta property="og:description" content="今年の運勢を、いざ実験。出現確率は公開しています。">
+<meta property="og:image" content="https://ueken-lab.github.io/omikuji-2027/og.jpg">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --paper:#f7efdd; --paper2:#fdf8ec; --ink:#22303a; --red:#a83a2e; --red2:#8f2f24;
+  --navy:#1d2f3a; --gold:#b98a3e; --muted:#6b6252; --line:#d9c9a3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#20313c;color:var(--ink);
+  font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;}
+main{max-width:480px;margin:0 auto;background:var(--paper);min-height:100dvh;
+  box-shadow:0 0 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+section{padding:20px 20px 8px}
+.eyebrow{text-align:center;color:var(--red);letter-spacing:.35em;font-size:13px;margin:6px 0 4px}
+h1{text-align:center;font-size:clamp(30px,9vw,42px);margin:0;letter-spacing:.06em;line-height:1.25}
+.lede{text-align:center;margin:8px 0 14px;font-size:16px}
+.stage{position:relative;border-radius:10px;overflow:hidden;background:#dfe9ee}
+.stage img.bg{width:100%;height:min(52dvh,430px);object-fit:cover;display:block}
+.stage .ueda{position:absolute;left:2%;bottom:0;height:96%;max-width:62%;object-fit:contain;object-position:bottom left}
+button.tsutsu{position:absolute;right:5%;bottom:4%;width:27%;max-width:120px;background:none;border:0;padding:0;cursor:pointer;min-height:48px}
+button.tsutsu img{width:100%;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.stick{position:absolute;right:calc(5% + 10%);bottom:58%;width:10px;height:0;background:linear-gradient(#e8d9ae,#c9a95e);
+  border-radius:3px;transform:rotate(6deg);transform-origin:bottom;transition:height .45s ease}
+.stick.out{height:74px}
+.shaking{animation:shake .12s linear 8}
+@keyframes shake{0%{transform:rotate(0)}25%{transform:rotate(-4deg) translateY(-2px)}75%{transform:rotate(4deg) translateY(2px)}100%{transform:rotate(0)}}
+.voice{text-align:center;font-size:17px;margin:16px 4px 4px;min-height:1.6em}
+.bigbtn{display:block;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--red);
+  color:#fff;font:inherit;font-size:20px;letter-spacing:.12em;cursor:pointer;margin:14px 0 6px;
+  box-shadow:0 4px 0 var(--red2)}
+.bigbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red2)}
+.bigbtn[disabled]{opacity:.55}
+.linkrow{display:flex;justify-content:center;gap:0;margin:10px 0 4px;flex-wrap:wrap}
+.linkrow button,.linkrow a{background:none;border:0;font:inherit;font-size:16px;color:var(--ink);
+  padding:12px 16px;min-height:48px;cursor:pointer;text-decoration:none}
+.linkrow>*+*{border-left:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 26px;margin-top:auto;line-height:1.7}
+.hidden{display:none!important}
+/* result */
+.meta{text-align:center;letter-spacing:.2em;font-size:15px;margin-top:4px}
+.fortune{text-align:center;font-size:clamp(56px,18vw,84px);color:var(--red);margin:2px 0;line-height:1.15;letter-spacing:.08em}
+.fortune.small{font-size:clamp(38px,12vw,56px)}
+.fortune.hidden-f{color:var(--gold);text-shadow:0 0 18px rgba(185,138,62,.55)}
+.result-fig{display:block;height:190px;margin:0 auto;object-fit:contain}
+.comment{text-align:center;font-size:17px;line-height:1.75;margin:10px 6px}
+.cats{margin:14px 8px;border-top:1px solid var(--line)}
+.cats div{display:flex;gap:14px;padding:8px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.cats b{flex:0 0 4.5em;font-weight:600}
+.auditbox{background:var(--navy);color:#f3ead2;border-radius:10px;padding:14px 16px;margin:16px 0 4px;
+  display:flex;gap:12px;align-items:center}
+.auditbox img{width:54px;height:72px;object-fit:contain;object-position:top}
+.auditbox p{margin:0;line-height:1.65;font-size:15px}
+.reaction{background:#fff7e0;border:1px dashed var(--gold);border-radius:10px;padding:12px 14px;margin:14px 0 0;line-height:1.7;font-size:15px}
+.tie-msg{text-align:center;font-size:17px;line-height:1.8;margin:14px 6px}
+/* audit / zukan */
+h2{text-align:center;font-size:30px;margin:8px 0 4px;letter-spacing:.1em}
+.sub{text-align:center;color:var(--red);letter-spacing:.15em;margin:4px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{font-weight:600}
+td:first-child{text-align:left;padding-left:14px}
+.note-line{text-align:center;color:var(--red);margin:18px 0 4px;font-size:16px}
+.note-line2{text-align:center;margin:2px 0 10px}
+.zukan{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:6px 0}
+.zukan div{background:var(--paper2);border:1px solid var(--line);border-radius:10px;padding:14px 10px;text-align:center}
+.zukan .z-name{font-size:24px;color:var(--red)}
+.zukan .z-locked{font-size:24px;color:var(--muted)}
+.zukan small{display:block;color:var(--muted);margin-top:4px}
+.share-img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.small-note{font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.counter{text-align:center;font-size:14px;line-height:1.7;color:var(--muted);margin:12px 0 0}
+.counter b{font-size:20px;color:var(--red)}
+.card{border-radius:14px;padding:16px 16px 12px;background-size:cover;background-position:center;
+  border:1px solid var(--line);color:var(--ink)}
+.card.dark{color:#eef3ec}
+.card-head{display:flex;align-items:center;gap:10px;justify-content:center;
+  background:rgba(253,248,236,.82);border-radius:999px;padding:6px 14px 6px 8px;
+  font-size:clamp(14px,4.2vw,18px);letter-spacing:.04em;color:var(--ink)}
+.card.dark .card-head{background:rgba(10,30,28,.75);color:#eef3ec}
+.card-head .logo{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.card-top{display:flex;align-items:flex-end;gap:4px;margin-top:10px}
+.card-fortune{flex:1 1 auto;min-width:0}
+.card-kicker{margin:0 0 2px;font-size:14px;letter-spacing:.25em;color:var(--gold)}
+.card .fortune{text-align:left;font-size:clamp(52px,16vw,76px);margin:0;white-space:nowrap}
+.card .fortune.len4{font-size:clamp(34px,11.5vw,58px)}
+.card .fortune.len5{font-size:clamp(28px,9.5vw,48px)}
+.card.long-name .card-ueda{width:34%}
+.card .fortune.small{font-size:clamp(34px,11vw,52px)}
+.card .meta{text-align:left;letter-spacing:.08em;font-size:14px;margin:4px 0 8px}
+.card-ueda{width:42%;max-width:190px;height:190px;object-fit:cover;object-position:top}
+.card-comment{background:rgba(253,248,236,.88);border-radius:8px;padding:12px 14px}
+.card.dark .card-comment{background:rgba(8,34,32,.78)}
+.card-label{margin:0 0 6px;color:var(--red);font-weight:700;font-size:15px}
+.card.dark .card-label{color:#5fe3b3}
+.card .comment{text-align:left;margin:0;font-size:16px;line-height:1.7}
+.card .cats{margin:10px 2px 0;border-top:0}
+.card .cats div{padding:7px 2px;font-size:15px}
+.card.dark .cats div{border-bottom-color:rgba(120,220,180,.35)}
+.card .cats b{color:var(--red);flex-basis:5.2em}
+.card.dark .cats b{color:#5fe3b3}
+.card .auditbox{background:rgba(253,248,236,.9);color:var(--ink);margin:14px 0 0;padding:10px 12px}
+.card.dark .auditbox{background:rgba(8,34,32,.82);color:#eef3ec}
+.card .auditbox>img:first-child{width:64px;height:64px;object-fit:contain}
+.audit-text{flex:1;min-width:0}
+.audit-text p{margin:0;line-height:1.6;font-size:15px}
+.card .stamp{width:72px;height:72px;object-fit:contain;transform:rotate(-8deg)}
+.card-foot{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;font-size:13px}
+.card-foot .mizuhiki{height:22px;width:auto}
+@media (max-height:700px){.stage img.bg{height:44dvh}.result-fig{height:150px}}
+@media (prefers-reduced-motion:reduce){.shaking{animation:none}.stick{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <!-- ホーム -->
+  <div id="view-home">
+    <section>
+      <p class="eyebrow">ウエケン謹製・2027</p>
+      <h1>超科学おみくじ</h1>
+      <p class="lede">今年の運勢を、いざ実験。</p>
+      <div class="stage">
+        <img class="bg" src="./shrine.webp" alt="雪の参道と鳥居">
+        <img class="ueda" src="./ueda_welcome.webp" alt="紋付羽織袴姿の上田先生">
+        <div class="stick" id="stick" aria-hidden="true"></div>
+        <button class="tsutsu" id="tsutsuBtn" aria-label="おみくじ筒を振って引く">
+          <img id="tsutsuImg" src="./tsutsu.webp" alt="">
+        </button>
+      </div>
+      <p class="voice" id="homeVoice">フハハハ！　まずは一回、引いてみたまえ！</p>
+      <button class="bigbtn" id="drawBtn">おみくじを引く</button>
+      <p class="counter hidden" id="counterBox">【研究室・累計実験回数】<br>
+      全国の研究協力者による抽選　累計 <b id="counterNum">―</b> 回<br>
+      <span id="counterMine"></span></p>
+      <nav class="linkrow">
+        <button data-go="audit">監査モード</button>
+        <button data-go="zukan">運勢図鑑</button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- 結果 -->
+  <div id="view-result" class="hidden">
+    <section aria-live="polite">
+      <div class="card" id="rCard">
+        <div class="card-head">
+          <img class="logo" src="./ueken_logo.webp" alt="">
+          <span>ウエケン謹製・超科学おみくじ 2027</span>
+        </div>
+        <div class="card-top">
+          <div class="card-fortune">
+            <p class="card-kicker" id="rKicker">今年の運勢</p>
+            <p class="fortune" id="rFortune" tabindex="-1"></p>
+            <p class="meta" id="rMeta"></p>
+          </div>
+          <img class="card-ueda" id="rFig" src="./ueda_chukichi.webp" alt="上田先生">
+        </div>
+        <div class="card-comment">
+          <p class="card-label">上田後郎の総合所見</p>
+          <p class="comment" id="rComment"></p>
+        </div>
+        <div class="cats" id="rCats"></div>
+        <div class="auditbox">
+          <img id="rSnake" src="./snake_normal.webp" alt="監査役スネーク">
+          <div class="audit-text">
+            <p class="card-label">スネークの一言監査</p>
+            <p id="rAudit"></p>
+          </div>
+          <img class="stamp" id="rStamp" src="./stamp_checked.webp" alt="">
+        </div>
+        <div class="card-foot">
+          <span id="rDate"></span>
+          <img class="mizuhiki" src="./mizuhiki_gold.webp" alt="">
+          <span>#ウエケン超科学おみくじ</span>
+        </div>
+      </div>
+      <div class="reaction hidden" id="rReaction"></div>
+      <p class="tie-msg hidden" id="rTie"></p>
+      <button class="bigbtn" id="shareBtn">画像を保存・共有</button>
+      <div id="shareFallback" class="hidden">
+        <img class="share-img" id="shareImg" alt="おみくじ結果の画像">
+        <p class="small-note">画像を長押しすると保存できます。</p>
+      </div>
+      <nav class="linkrow">
+        <button id="againBtn">もう一度引く</button>
+        <button id="copyBtn">文章をコピー</button>
+        <button id="tieBtn" class="hidden">結んで帰る</button>
+        <button data-go="audit">監査モード</button>
+      </nav>
+      <nav class="linkrow">
+        <a href="https://note.com/ueda_gorou" target="_blank" rel="noopener">上田後郎研究室（note）</a>
+      </nav>
+    </section>
+  </div>
+
+  <!-- 監査モード -->
+  <div id="view-audit" class="hidden">
+    <section>
+      <h2>監査モード</h2>
+      <p class="sub" id="auditSub">この端末の記録 ／ 0回</p>
+      <table>
+        <thead><tr><th>運勢</th><th>設定確率</th><th>回数</th><th>実測</th></tr></thead>
+        <tbody id="auditBody"></tbody>
+      </table>
+      <p class="note-line">次の1回も大吉の確率は15％。</p>
+      <p class="note-line2">初めての大吉まで平均約6.67回。何回外れても、次の確率は変わりません。</p>
+      <p class="small-note">確率の配分は本企画の独自設定です。実在する寺社の標準値ではありません。<br>
+      記録はこの端末の中だけに保存され、外部へ送信されません。</p>
+      <button class="bigbtn" id="auditDrawBtn">もう一度引く</button>
+      <nav class="linkrow">
+        <button data-go="zukan">運勢図鑑</button>
+        <button data-go="home">戻る</button>
+        <button id="clearBtn">記録を消す</button>
+      </nav>
+    </section>
+  </div>
+
+  <!-- 運勢図鑑 -->
+  <div id="view-zukan" class="hidden">
+    <section>
+      <h2>運勢図鑑</h2>
+      <p class="sub" id="zukanSub"></p>
+      <div class="zukan" id="zukanGrid"></div>
+      <p class="small-note">隠し運勢は、引くまで伏せてあります。合計の出現率は1％です。</p>
+      <button class="bigbtn" id="zukanDrawBtn">おみくじを引く</button>
+      <nav class="linkrow">
+        <button data-go="audit">監査モード</button>
+        <button data-go="home">戻る</button>
+      </nav>
+    </section>
+  </div>
+
+  <footer>本コンテンツは上田後郎研究室が制作した娯楽用のおみくじです。実際の未来や健康、金銭的成果などを保証するものではありません。抽選確率は本企画独自の設定であり、実在する神社・寺院の配分とは異なります。<br>個人の記録はこの端末の中だけに保存され、監査モードから削除できます。累計カウンターが設定されている場合のみ、抽選ごとに一時IDだけを集計サーバーへ送信します（氏名・運勢・履歴は送りません）。</footer>
+</main>
+
+<script>
+"use strict";
+/* ===== 抽選仕様（スネーク仕様書）: 0〜999の整数を均等に引く ===== */
+const TABLE = [
+  {max:149, name:"大吉", p:15, fig:"ueda_daikichi", bg:"bg_daikichi", snake:"snake_smile"},
+  {max:399, name:"中吉", p:25, fig:"ueda_chukichi", bg:"bg_normal", snake:"snake_normal"},
+  {max:649, name:"小吉", p:25, fig:"ueda_shokichi", bg:"bg_normal", snake:"snake_normal"},
+  {max:839, name:"吉",   p:19, fig:"ueda_kichi", bg:"bg_normal", snake:"snake_normal"},
+  {max:939, name:"末吉", p:10, fig:"ueda_suekichi", bg:"bg_normal", snake:"snake_skeptical"},
+  {max:979, name:"凶",   p:4,  fig:"ueda_kyo", bg:"bg_normal", snake:"snake_sigh"},
+  {max:989, name:"大凶", p:1,  fig:"ueda_daikyo", bg:"bg_daikyo", snake:"snake_sigh", dark:true},
+  {max:994, name:"上田吉",     p:0.5, fig:"ueda_uedakichi", bg:"bg_uedakichi", snake:"snake_skeptical", hidden:true},
+  {max:997, name:"科学の敗北", p:0.3, fig:"ueda_science_defeat", bg:"bg_science_defeat", snake:"snake_sigh", hidden:true, dark:true},
+  {max:999, name:"監査不能",   p:0.2, fig:"ueda_audit_error", bg:"bg_audit_error", snake:"snake_audit_error", hidden:true, dark:true},
+];
+function drawFortune(rand){ // rand: 0以上1未満
+  const n = Math.floor(rand * 1000);
+  return TABLE.find(t => n <= t.max);
+}
+
+/* ===== 本番運勢原稿 全24セット（第二次指令書 Ver.1.0） ===== */
+const TEXTS = {
+"大吉":[
+ {c:"フハハハ！追い風どころかジェット気流に乗る絶好調の一年だ！ただし調子に乗って私の知性に挑むのだけはやめておけ。信号も全部青になる勢いで突き進め！",
+  money:"忘れていた冬のコートから千円札が発掘される予感あり。",
+  work:"提出書類が一発で通る快挙。ただし添付忘れだけ確認せよ。",
+  love:"何気ない一言が妙に刺さる年。見栄を張らないのが吉。",
+  health:"気力充実。夜更かしして動画を見すぎなければ無敵だ。",
+  lucky:"まだ角がピンピンの新千円札",
+  a:"……信号の色だけは、自分の目で確認しろ。"},
+ {c:"おめでとう！今年の君は、スーパーのレジで毎回一番早い列に並べる選ばれし存在だ！小さな運が積み重なって大きな成果に化ける。迷ったら直感で選べ！",
+  money:"欲しかった品が絶妙なタイミングで割引シールを貼られる。",
+  work:"面倒な会議が予定より十五分早く終わる幸運に恵まれる。",
+  love:"返信のタイミングが奇跡的に噛み合う。笑顔が最強の武器。",
+  health:"目覚まし時計が鳴る三分前にスッキリ起きられる好調期。",
+  lucky:"半額シールが綺麗に貼られた弁当",
+  a:"隣のレジに移動した瞬間、元の列が進むぞ。"},
+ {c:"見事だ！確率の壁を軽々と突破した君は、まさに今年最強の追い風装備である！遠慮せず新しい挑戦へ飛び込め。多少の無茶も、最後は笑い話として着地するぞ！",
+  money:"臨時収入の気配あり。だが怪しい投資話と私の請求書は避けよ。",
+  work:"ひらめきが冴え渡る年。思い立ったらメモに残しておけ。",
+  love:"素直な感謝が距離を縮める。照れ隠しはほどほどにせよ。",
+  health:"食欲も体力も万全。食べ過ぎた翌日は少し多めに歩け。",
+  lucky:"蓋が一度で開くジャムの瓶",
+  a:"追い風だ。ブレーキの点検も忘れるな。"}],
+"中吉":[
+ {c:"派手な奇跡こそ起きぬが、人生で一番ありがたい『ちょうどいい幸せ』が続く年だ！急行には乗れずとも、座れる普通電車で快適に目的地へ着くような安定感があるぞ。",
+  money:"送料無料にするための余計な買い物にさえ気をつければ堅調。",
+  work:"地味な下準備が後半で輝く。急がば回れを地で行く年。",
+  love:"沈黙が気まずくない関係が吉。無理に盛り上げなくてよい。",
+  health:"湯船に浸かれば気分は三割増し（科学的根拠なし・上田談）。",
+  lucky:"延長保証書",
+  a:"座れる普通電車か。俺ならそちらを選ぶ。"},
+ {c:"特大ホームランではないが、確実に塁に出続ける打率四割の年だ！日常の小さなトラブルを華麗にかわせる知恵が働く。焦らず自分のペースを守れば大勝利である！",
+  money:"ポイント還元の日を偶然引き当てる小さな才覚あり。",
+  work:"帰宅直前の『ちょっといい？』を華麗に回避できる兆し。",
+  love:"丁寧な連絡が信頼を呼ぶ。既読スルーの誤解だけ防げ。",
+  health:"温かい汁物を一杯足すだけで調子が安定する一年だ。",
+  lucky:"絶妙に書きやすい黒ボールペン",
+  a:"打率四割なら、十分に歴史的快挙だぞ。"},
+ {c:"最初は『まあ普通か』と思うだろうが、年末に振り返ると『あれ、今年かなり良かったぞ？』と気づく遅効性の優良運勢だ！地道な積み重ねが静かに実を結ぶぞ。",
+  money:"固定費を見直せば、焼肉一回分くらい浮くかもしれない。",
+  work:"誰かのミスをさりげなく拾い、後から評価がじわりと上がる。",
+  love:"背伸びしない会話が好印象。美味しい店を知っておくと吉。",
+  health:"首元を温めると心地よい年。寝る前のスマホは十分減らせ。",
+  lucky:"まだ残量がある乾電池",
+  a:"年末に気づく幸運か。悪くないな。"}],
+"小吉":[
+ {c:"見落とすほど小さな幸運が、君の日常のあちこちに落ちている年だ！例えば『袋の切り口が真っ直ぐ開く』ような快感が増える。小さな喜びを拾える者が最後に勝つ！",
+  money:"財布の奥で眠る小銭が、ちょうど自販機で役に立つ。",
+  work:"メモ魔になると吉。三日後の自分が今の自分に感謝する。",
+  love:"さりげない挨拶が縁を繋ぐ。まずは目を合わせて笑え。",
+  health:"肩こりのサインを見逃すな。一時間に一度は伸びをせよ。",
+  lucky:"綺麗に剥がれる値札シール",
+  a:"袋が綺麗に開いた。今日はもう勝ちだ。"},
+ {c:"全力疾走は不要！省エネ運転で賢く立ち回るほど得をする一年だ。エレベーターの『開』ボタンをさりげなく押すような余裕を持てば、思いがけぬ味方が増えるぞ！",
+  money:"『限定』の二文字に一呼吸おけば、財布の平和を守りやすい。",
+  work:"一人で抱え込まず、早めに相談した方が三倍早く片付く。",
+  love:"聞き役に回ると株が急上昇。相槌のバリエーションを増やせ。",
+  health:"睡眠時間を三十分増やすだけで、翌日の機嫌が激変する。",
+  lucky:"ポケットティッシュ（予備）",
+  a:"省エネか。先生にも実装したい機能だ。"},
+ {c:"今はまだ小さな芽だが、春から夏にかけて『あの時のアレが役に立った！』と伏線回収が起きる年だ。遠回りに見える寄り道ほど、実は面白い発見が隠れているぞ。",
+  money:"衝動買いを我慢した翌週、もっと良い品に出会う予感。",
+  work:"過去の失敗メモが、いざという時の特効薬に化ける。",
+  love:"共通の趣味の話題から急接近。マニアックな知識も武器だ。",
+  health:"水分補給を忘れがち。机の横に温かい飲み物を常備せよ。",
+  lucky:"去年もらったクリアファイル",
+  a:"過去の失敗記録は捨てるな。重要な資料だ。"}],
+"吉":[
+ {c:"『吉』は順番で揉めがちだが、私の理論では『これから君が自由に色を塗れる白紙の地図』だ！良くも悪くも君次第。まずは今日、少しだけ面白い方を選んでみろ！",
+  money:"収支は堅調。経験に使ったお金は、後で豊かな糧になりやすい。",
+  work:"新しい道具やアプリを試すと効率が劇的に上がる兆し。",
+  love:"自然体が一番強い。取り繕うより素の笑顔で勝負せよ。",
+  health:"可もなく不可もなく。階段を一階分だけ使えば調子が上がる。",
+  lucky:"まだ一ページも書いてないノート",
+  a:"白紙の地図か。まず現在地を確認しろ。"},
+ {c:"大騒ぎするほどではないが、靴下の片方が行方不明にならない程度の平和な幸運が続く！何気ない毎日が一番の贅沢だと気づいたとき、君の運気は一段跳ね上がるぞ。",
+  money:"電子マネーの残高が、会計額とピッタリ一致する小奇跡。",
+  work:"定時で帰るための段取り力が冴える。優先順位を絞れ。",
+  love:"急がば回れ。まずは美味しいお茶を飲む時間を作れ。",
+  health:"目の疲れに注意。たまには遠くの景色をぼんやり眺めよ。",
+  lucky:"左右ちゃんと揃っている靴下",
+  a:"靴下が揃っている。研究室では珍しい現象だ。"},
+ {c:"波風は穏やかだが、君が石を投げ込めば見事な波紋が広がる年だ！退屈を嘆く前に、まずは通勤路を一本変えるような小さな実験をしてみたまえ。意外な発見があるぞ！",
+  money:"『いつか使う』を買い込む前に、まず家の引き出しを確認せよ。",
+  work:"素朴な疑問を口に出すと、意外な改善案として採用される。",
+  love:"ちょっとした気遣いの差し入れが、想像以上に喜ばれる。",
+  health:"深呼吸を三回するだけで、午後の集中力が持ち直す。",
+  lucky:"少しだけ高級な付箋",
+  a:"実験はいいが、帰り道まで忘れるな。"}],
+"末吉":[
+ {c:"安心したまえ、君の幸運は現在、配送センターで丁寧に仕分け中だ！少し到着が遅れているだけで、荷物は確実にこっちへ向かっている。焦って再配達を連打するなよ！",
+  money:"前半は守りの陣形。後半にかけて思わぬ追い風が吹く。",
+  work:"下積みや調査が後で武器になる。今は資料を溜め込め。",
+  love:"急展開を焦るな。友達感覚の気楽なやり取りから育むべし。",
+  health:"冷えは大敵。温かい靴下と腹巻きを侮ってはいけない。",
+  lucky:"不在連絡票",
+  a:"配送状況を確認した。まだ仕分け中だ。"},
+ {c:"君の今年の運気は、ただいま大型アップデートをダウンロード中だ！今はゲージが30％で止まっているように見えても、完了した瞬間に一気に快適になる。気長に待て！",
+  money:"セール初日に飛びつかず、一晩寝かせるのが必勝法だ。",
+  work:"今は準備運動の期間。秋頃に『あの準備が！』と笑える。",
+  love:"焦って押すより、相手の歩幅に合わせると一気に進む。",
+  health:"疲労が表に出にくい時期。休めるときに意識して休め。",
+  lucky:"充電ケーブル（少し長め）",
+  a:"更新中だ。電源を切るな。焦るな。"},
+ {c:"いきなり頂上にいるより、これから登る方が景色は楽しいではないか！今はまだ助走の段階だ。ここで引き直さず、今の課題を一つ片付けた者から順に運気が上向くぞ！",
+  money:"サブスクの整理で、忘れていた出費をスパッと断てる。",
+  work:"地味な確認作業を丁寧にこなすほど、後半の信頼が厚い。",
+  love:"聞き上手が吉。相手の好物を覚えておくと後で効く。",
+  health:"夜更かしの翌日は無理するな。昼の十分仮眠が効く。",
+  lucky:"賞味期限に余裕がある非常食",
+  a:"登る前に靴紐を結べ。話はそれからだ。"}],
+"凶":[
+ {c:"おめでとう！君は今、『油断するな』という最強の予防接種を受け取った！慎重に確認すれば大抵のトラブルは未然に防げる。いわば安全装置つきの優等生運勢なのだ！",
+  money:"深夜のネットショッピングは厳禁。カートに入れたまま寝ろ。",
+  work:"『たぶん大丈夫』が一番危ない。送信前に宛先を二度見せよ。",
+  love:"言葉足らずですれ違いやすい時。主語を省かず丁寧に話せ。",
+  health:"無理は禁物。いつもより十五分だけ早く布団へ潜り込め。",
+  lucky:"確認チェック用の赤ペン",
+  a:"警告を先に受け取れた。むしろ有利だな。"},
+ {c:"スマホを顔に落とすような小さなドジが増える年だ！だが安心せよ、小出しに厄を落としている証拠である。笑ってやり過ごし、確認を一回増やせば大難は防げるぞ！",
+  money:"お釣りの確認とレシート管理が、うっかり出費を防ぐ盾になる。",
+  work:"締め切りは一日前に設定せよ。余裕がミスを粉砕する。",
+  love:"冗談の言い過ぎに注意。素直に『ありがとう』を言え。",
+  health:"階段の最後の一段と、タンスの角に小指をぶつけるな。",
+  lucky:"予備の家の合鍵",
+  a:"まず仰向けでスマホを見るのをやめろ。"},
+ {c:"フッ、これで今年の厄の半分はもう片付いたようなものだ！悪い見出しに凹む必要はない。ここからは上がるだけのV字回復コース。慎重さを武器にすればむしろ無敵だぞ！",
+  money:"うまい話には裏がある。迷ったら買わないのが今年の正解。",
+  work:"報連相を普段より一回増やせ。それだけで評価が守られる。",
+  love:"相手の機嫌を深読みしすぎるな。まずは落ち着いて一息つけ。",
+  health:"違和感を感じたら早めの休息。気合と根性で押し切るな。",
+  lucky:"付箋を貼った取扱説明書",
+  a:"厄の残量を測る装置は、まだ完成していない。"}],
+"大凶":[
+ {c:"フハハハ！その強運を、なぜこんなところで使ってしまったのだ！超レア枠を引き当てた君は、今年の厄を今ここで全額前払い完了である！あとは胸を張って笑うだけだ！",
+  money:"逆に節約魂へ火がつき、財布の守りが堅くなる大逆転の年。",
+  work:"想定外のハプニングすら、最後は最高の武勇伝に昇華する。",
+  love:"隠せないドジっ子ぶりが、かえって周囲の心を掴む奇跡。",
+  health:"用心深くなる分、無理や油断を避けて健やかに過ごしやすい。",
+  lucky:"厄を笑い飛ばす熱いコーヒー",
+  a:"厄の前払いか。領収書は保管しておけ。"},
+ {c:"おめでとう！SNSで見せびらかせば『大吉』より十倍ウケる、エンターテインメント界の特等賞だ！人生のネタ帳が分厚くなる一年。どんな珍事も笑い飛ばせば勝ちだぞ！",
+  money:"財布の紐が鉄壁の守りへ進化。無駄遣いを減らしやすい年だ。",
+  work:"ピンチを乗り越えた経験が、最強のスキルとして刻まれる。",
+  love:"飾り気のない本音が響く年。格好つけない方がモテる。",
+  health:"自分の身体を労わる意識が高まり、生活習慣が整いやすい。",
+  lucky:"スクショ保存用の空き容量",
+  a:"大吉の15倍珍しい。堂々と自慢していいぞ。"},
+ {c:"振り子が左端まで振り切れたら、次は右へ猛スピードで跳ね返るだけだ！物理の法則（と私の直感）により、君の2027年はここから怒涛の快進撃が始まる！刮目せよ！",
+  money:"堅実路線へ切り替えた途端、思わぬ掘り出し物に出会う。",
+  work:"一番面倒な案件を最初に片付ければ、後は全部イージーだ。",
+  love:"思わぬ失敗のフォローがきっかけで、距離が一気に縮まる。",
+  health:"早寝早起きの良さに目覚め、春の頃には気分もスッキリしそう。",
+  lucky:"まだ新品の消しゴム",
+  a:"……先生。さっき独立試行を説明したばかりだろう。"}],
+"上田吉":[
+ {c:"世紀の大発見！君の運勢は私の独断と理論により『実質・特大大吉』と認定された！勢いは宇宙規模だ。胸を張って進め、ただし言い訳の練習だけは怠るなよ！",
+  money:"桁のおかしい請求書にさえ気をつければ、極めて豊かだ。",
+  work:"閃きが爆発する年。ただし暴走する前に誰かに止めてもらえ。",
+  love:"大袈裟な演説より、不器用な優しさが一番刺さるものだ。",
+  health:"気力だけは天井知らず。睡眠不足にはくれぐれも注意せよ。",
+  lucky:"根拠のない自信（と金扇子）",
+  a:"監査対象外だ。先生が勝手に追加した。"}],
+"科学の敗北":[
+ {c:"確率論も心理学も、たまには理屈では説明できぬ不思議な奇跡に負けるものだ！今日は計算機を閉じ、頭で考える前に心が『いいな』と思った方へ進んでみたまえ！",
+  money:"損得勘定を忘れたご縁が、後から温かい宝物になって戻る。",
+  work:"計画外のハプニングに、思いがけない突破口が眠っている。",
+  love:"理論や分析はいらない。直感とタイミングを信じてみよ。",
+  health:"理屈抜きでよく笑い、よく食べ、よく眠ることが一番の薬。",
+  lucky:"電源を切ったスマートフォン",
+  a:"敗北したのは科学ではない。上田先生の予想だ。"}],
+"監査不能":[
+ {c:"【警告】君の2027年は規格外すぎて、上田後郎研究室の監査システムが計測を放棄した！良いも悪いも、すべて君自身が面白おかしく書き換えてしまう一年になりそうだ！",
+  money:"測定不能。だが楽しむための出費は、きっと良い思い出に化ける。",
+  work:"既存の枠には収まらない年。自分だけのルールを作れ。",
+  love:"予測不能な展開の連続。スリルごと楽しむ度量を持て。",
+  health:"エンジン全開になりやすい。適度な強制終了を心がけよ。",
+  lucky:"緑色に光る通信モニター",
+  a:"……新年早々、俺の処理能力を超えてくるとはな。"}],
+};
+
+/* ===== 引き直し反応 ===== */
+const REACTIONS = {
+ 2:"山田「2回目ですね。標本を増やすのは、科学の基本です」",
+ 3:"上田「三度目の正直という言葉がある。根拠はないが、響きは良い」",
+ 5:"スネーク「5回。ここまでで大吉が出る確率は約56％だった。次の1回は、なお15％だ」",
+ 10:"山田「10回目です。10回引いて大吉が出ない人は、約5人に1人います」",
+ 20:"スネーク「20回。称号『確率論的根性』を授与する。確率は変わらん」",
+ 30:"オセロット（通信）「30回を確認しました。制作進行として記録しておきます」",
+ 50:"オタコン（通信）「50回……先輩として言います。そろそろ休んでください」",
+ 100:"上田「100回！　君はもはや被験者ではなく、共同研究者だ！」",
+};
+
+/* ===== 状態（localStorage、不可ならメモリ） ===== */
+const store = (() => {
+  let mem = null, ok = true;
+  try { localStorage.setItem("__t","1"); localStorage.removeItem("__t"); }
+  catch(e){ ok = false; }
+  return {
+    load(){ try { return ok ? JSON.parse(localStorage.getItem("ueken-omikuji-2027")||"null") : mem; }
+            catch(e){ return mem; } },
+    save(v){ mem = v; if(ok){ try{ localStorage.setItem("ueken-omikuji-2027", JSON.stringify(v)); }catch(e){} } },
+    clear(){ mem = null; if(ok){ try{ localStorage.removeItem("ueken-omikuji-2027"); }catch(e){} } }
+  };
+})();
+let state = store.load() || {total:0, counts:{}};
+TABLE.forEach(t => { if(!(t.name in state.counts)) state.counts[t.name]=0; });
+
+let current = null;       // 現在の結果
+let shareFile = null;     // 先に生成した共有画像
+let drawing = false;
+const $ = id => document.getElementById(id);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function show(view){
+  ["home","result","audit","zukan"].forEach(v =>
+    $("view-"+v).classList.toggle("hidden", v!==view));
+  window.scrollTo(0,0);
+  if(view==="audit") renderAudit();
+  if(view==="zukan") renderZukan();
+}
+document.querySelectorAll("[data-go]").forEach(b =>
+  b.addEventListener("click", () => show(b.dataset.go)));
+
+function pickText(name){
+  const arr = TEXTS[name];
+  return arr[Math.floor(Math.random()*arr.length)];
+}
+
+function draw(){
+  if(drawing) return;
+  drawing = true;
+  show("home");
+  $("drawBtn").disabled = true;
+  $("stick").classList.remove("out");
+  const wait = reduced ? 0 : (state.total===0 ? 1000 : 550);
+  if(!reduced) $("tsutsuImg").classList.add("shaking");
+  setTimeout(() => {
+    $("tsutsuImg").classList.remove("shaking");
+    if(!reduced) $("stick").classList.add("out");
+    setTimeout(() => {
+      const f = drawFortune(Math.random());
+      const t = pickText(f.name);
+      state.total += 1;
+      state.counts[f.name] += 1;
+      store.save(state);
+      current = {fortune:f, text:t, round:state.total};
+      renderResult();
+      counterPost(); counterRender();
+      show("result");
+      $("rFortune").focus({preventScroll:true});
+      drawing = false;
+      $("drawBtn").disabled = false;
+      makeShareImage(); // 結果表示時点で先に生成
+    }, reduced ? 0 : 420);
+  }, wait);
+}
+$("drawBtn").addEventListener("click", draw);
+$("tsutsuBtn").addEventListener("click", draw);
+$("againBtn").addEventListener("click", draw);
+$("auditDrawBtn").addEventListener("click", draw);
+$("zukanDrawBtn").addEventListener("click", draw);
+
+function renderResult(){
+  const {fortune:f, text:t, round} = current;
+  $("rMeta").textContent = `出現率 ${f.p}％　この端末で${round}回目`;
+  const fe = $("rFortune");
+  fe.textContent = f.name;
+  fe.classList.toggle("small", f.name.length>=4);
+  fe.classList.toggle("len4", f.name.length===4);
+  fe.classList.toggle("len5", f.name.length>=5);
+  $("rCard").classList.toggle("long-name", f.name.length>=4);
+  fe.classList.toggle("hidden-f", !!f.hidden);
+  $("rFig").src = `./${f.fig}.webp`;
+  $("rComment").textContent = t.c;
+  $("rCats").innerHTML = [["金運",t.money],["仕事運",t.work],["恋愛運",t.love],
+    ["健康運",t.health],["幸運の品",t.lucky]]
+    .map(([k,v]) => `<div><b>${k}</b><span>${v}</span></div>`).join("");
+  $("rSnake").src = `./${f.snake}.webp`;
+  $("rAudit").textContent = t.a;
+  $("rStamp").src = f.name==="監査不能"
+    ? "./stamp_error.webp" : "./stamp_checked.webp";
+  const card = $("rCard");
+  card.style.backgroundImage = `url("./${f.bg}.webp")`;
+  card.classList.toggle("dark", !!f.dark);
+  $("rKicker").textContent = f.hidden ? "特別運勢" : "今年の運勢";
+  const d = new Date();
+  $("rDate").textContent =
+    `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`;
+  const r = REACTIONS[round];
+  $("rReaction").textContent = r || "";
+  $("rReaction").classList.toggle("hidden", !r);
+  const bad = (f.name==="凶"||f.name==="大凶");
+  $("tieBtn").classList.toggle("hidden", !bad);
+  $("rTie").classList.add("hidden");
+  $("shareFallback").classList.add("hidden");
+  shareFile = null;
+  $("shareBtn").disabled = true;
+}
+$("tieBtn").addEventListener("click", () => {
+  $("rTie").textContent = "結びました。凶はここに置いて、言葉だけ持ち帰りましょう。今年は慎重さが味方です。";
+  $("rTie").classList.remove("hidden");
+  $("tieBtn").classList.add("hidden");
+});
+
+/* ===== 監査モード ===== */
+function renderAudit(){
+  $("auditSub").textContent = `この端末の記録 ／ ${state.total}回`;
+  const rows = TABLE.filter(t=>!t.hidden).map(t => row(t.name, t.p, state.counts[t.name]));
+  const hiddenCount = TABLE.filter(t=>t.hidden)
+    .reduce((s,t)=>s+state.counts[t.name],0);
+  rows.push(row("隠し", 1, hiddenCount));
+  $("auditBody").innerHTML = rows.join("");
+  function row(name,p,count){
+    const real = state.total ? (count/state.total*100).toFixed(1)+"％" : "―";
+    return `<tr><td>${name}</td><td>${p}％</td><td>${count}回</td><td>${real}</td></tr>`;
+  }
+}
+$("clearBtn").addEventListener("click", () => {
+  if(!confirm("この端末のおみくじ記録をすべて消しますか？\n運勢図鑑の収集も最初からになります。")) return;
+  state = {total:0, counts:{}};
+  TABLE.forEach(t => state.counts[t.name]=0);
+  store.clear(); renderAudit();
+});
+
+/* ===== 運勢図鑑 ===== */
+function renderZukan(){
+  const got = TABLE.filter(t=>state.counts[t.name]>0).length;
+  $("zukanSub").textContent = `収集 ${got} ／ ${TABLE.length}種`;
+  $("zukanGrid").innerHTML = TABLE.map(t => {
+    const n = state.counts[t.name];
+    if(n>0) return `<div><span class="z-name">${t.name}</span>
+      <small>出現率${t.p}％ ・ ${n}回</small></div>`;
+    return `<div><span class="z-locked">${t.hidden ? "？？？" : t.name}</span>
+      <small>${t.hidden ? "隠し運勢" : "出現率"+t.p+"％"} ・ 未取得</small></div>`;
+  }).join("");
+}
+
+/* ===== 共有画像（1080×1350、結果札と同じ素材・同じ結果） ===== */
+let shareToken = 0, shareUrl = null;
+const FONT = "'Hiragino Mincho ProN','Yu Mincho','YuMincho',serif";
+function wrapLines(ctx, text, maxW){
+  const lines = []; let line = "";
+  for(const ch of text){
+    if(line && ctx.measureText(line + ch).width > maxW
+       && !"。、）」』！？・".includes(ch)){ lines.push(line); line = ch; }
+    else line += ch;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function loadImg(src){
+  return new Promise(res => {
+    const i = new Image();
+    i.onload = () => res(i); i.onerror = () => res(null);
+    i.src = src;
+  });
+}
+/* 全項目が収まる文字サイズを決める（総合所見32px下限） */
+function layoutShare(ctx, f, t){
+  for(const scale of [1, .96, .92, .88, .84, .80]){
+    const cs = Math.round(40*scale), ks = Math.round(35*scale), as = Math.round(35*scale);
+    ctx.font = `${cs}px ${FONT}`;
+    const comment = wrapLines(ctx, t.c, 920);
+    ctx.font = `${ks}px ${FONT}`;
+    const cats = [["金運",t.money],["仕事運",t.work],["恋愛運",t.love],
+                  ["健康運",t.health],["幸運の品",t.lucky]]
+      .map(([k,v]) => { const ind = Math.max(5.4, k.length + 0.7) * ks;
+        return {k, ind, lines: wrapLines(ctx, v, 920 - ind)}; });
+    ctx.font = `${as}px ${FONT}`;
+    const audit = wrapLines(ctx, t.a, 500);
+    const height = 440 /* 見出し〜運勢〜所見見出し */
+      + comment.length * (cs*1.38) + 24
+      + cats.reduce((s,c)=>s + Math.max(1,c.lines.length)*(ks*1.32) + 12, 0) + 12
+      + Math.max(176, audit.length * (as*1.38) + 72) + 14
+      + 64; /* フッター */
+    if(height <= 1260 || scale === .80)
+      return {cs, ks, as, comment, cats, audit, fits: height <= 1260};
+  }
+}
+async function makeShareImage(){
+  const token = ++shareToken;
+  shareFile = null;
+  if(shareUrl){ URL.revokeObjectURL(shareUrl); shareUrl = null; }
+  $("shareBtn").disabled = true;
+  $("shareBtn").textContent = "画像を準備中…";
+  const {fortune:f, text:t, round} = current;
+  try{
+    const [bg, ueda, snake, stamp, logo, mizu] = await Promise.all([
+      loadImg(`./${f.bg}.webp`), loadImg(`./${f.fig}.webp`),
+      loadImg(`./${f.snake}.webp`),
+      loadImg(f.name==="監査不能" ? "./stamp_error.webp" : "./stamp_checked.webp"),
+      loadImg("./ueken_logo.webp"), loadImg("./mizuhiki_gold.webp")]);
+    if(token !== shareToken) return;
+    const cv = document.createElement("canvas");
+    cv.width = 1080; cv.height = 1350;
+    const x = cv.getContext("2d");
+    const dark = !!f.dark;
+    const ink = dark ? "#eef3ec" : "#22303a";
+    const accent = dark ? "#5fe3b3" : "#a83a2e";
+    const panel = dark ? "rgba(8,34,32,.80)" : "rgba(253,248,236,.90)";
+    if(bg) x.drawImage(bg, 0, 0, 1080, 1350);
+    else { x.fillStyle = dark ? "#06231f" : "#f7efdd"; x.fillRect(0,0,1080,1350); }
+    x.strokeStyle = dark ? "rgba(95,227,179,.6)" : "rgba(185,138,62,.8)";
+    x.lineWidth = 4; x.strokeRect(28,28,1024,1294);
+    const L = layoutShare(x, f, t);
+    /* 見出し */
+    x.fillStyle = panel;
+    x.beginPath(); x.roundRect(120, 56, 840, 92, 46); x.fill();
+    if(logo){
+      x.save(); x.beginPath(); x.arc(196, 102, 38, 0, Math.PI*2); x.clip();
+      x.drawImage(logo, 158, 64, 76, 76); x.restore();
+    }
+    x.fillStyle = ink; x.textAlign = "center"; x.font = `40px ${FONT}`;
+    x.fillText("ウエケン謹製・超科学おみくじ 2027", 572, 116);
+    /* 運勢と上田先生 */
+    x.textAlign = "left"; x.fillStyle = "#b98a3e"; x.font = `32px ${FONT}`;
+    x.fillText(f.hidden ? "特別運勢" : "今年の運勢", 96, 212);
+    x.fillStyle = f.hidden ? "#d9a94e" : "#a83a2e";
+    let nameSize = f.name.length>=4 ? 118 : 176;
+    x.font = `${nameSize}px ${FONT}`;
+    while(nameSize > 60 && x.measureText(f.name).width > 540){
+      nameSize -= 4; x.font = `${nameSize}px ${FONT}`;
+    }
+    x.fillText(f.name, 88, 372);
+    x.fillStyle = ink; x.font = `33px ${FONT}`;
+    x.fillText(`出現率 ${f.p}％　通算 ${round} 回目`, 96, 428);
+    if(ueda){ x.save(); x.beginPath(); x.rect(620, 140, 420, 300); x.clip();
+      x.drawImage(ueda, 656, 150, 344, 344); x.restore(); }
+    /* 総合所見 */
+    let y = 440;
+    const commentH = 58 + L.comment.length * (L.cs*1.38) + 14;
+    x.fillStyle = panel;
+    x.beginPath(); x.roundRect(64, y, 952, commentH, 14); x.fill();
+    x.fillStyle = accent; x.font = `bold 32px ${FONT}`;
+    x.fillText("上田後郎の総合所見", 92, y + 46);
+    x.fillStyle = ink; x.font = `${L.cs}px ${FONT}`;
+    let cy = y + 58;
+    L.comment.forEach(s => { cy += L.cs*1.38; x.fillText(s, 92, cy - 8); });
+    y += commentH + 24;
+    /* 項目 */
+    x.font = `${L.ks}px ${FONT}`;
+    L.cats.forEach(c => {
+      c.lines.forEach((s,i) => {
+        y += L.ks*1.32;
+        if(i===0){ x.fillStyle = accent; x.fillText(c.k, 80, y - 6); }
+        x.fillStyle = ink; x.fillText(s, 80 + c.ind, y - 6);
+      });
+      x.strokeStyle = dark ? "rgba(120,220,180,.35)" : "rgba(185,138,62,.45)";
+      x.lineWidth = 1.5;
+      x.beginPath(); x.moveTo(80, y + 8); x.lineTo(1000, y + 8); x.stroke();
+      y += 12;
+    });
+    y += 12;
+    /* スネーク監査＋朱印 */
+    const boxH = Math.max(176, L.audit.length * (L.as*1.38) + 72);
+    x.fillStyle = panel;
+    x.beginPath(); x.roundRect(64, y, 952, boxH, 16); x.fill();
+    if(snake) x.drawImage(snake, 88, y + boxH - 168, 168, 168);
+    x.fillStyle = accent; x.font = `bold 32px ${FONT}`;
+    x.fillText("スネークの一言監査", 292, y + 50);
+    x.fillStyle = ink; x.font = `${L.as}px ${FONT}`;
+    let ay = y + 62;
+    L.audit.forEach(s => { ay += L.as*1.38; x.fillText(s, 292, ay - 6); });
+    if(stamp){
+      x.save(); x.translate(902, y + boxH/2); x.rotate(-0.14);
+      x.drawImage(stamp, -84, -84, 168, 168); x.restore();
+    }
+    y += boxH + 14;
+    /* フッター：日付・水引・タグ */
+    const d = new Date();
+    x.fillStyle = ink; x.font = `32px ${FONT}`; x.textAlign = "right";
+    x.fillText(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`, 392, 1288);
+    if(mizu) x.drawImage(mizu, 412, 1246, 180, 60);
+    x.textAlign = "left";
+    x.fillText("#ウエケン超科学おみくじ", 612, 1288);
+    cv.toBlob(blob => {
+      if(token !== shareToken) return;
+      if(!blob){ shareReady(false); return; }
+      shareFile = new File([blob], "ueken-omikuji-2027.png", {type:"image/png"});
+      shareUrl = URL.createObjectURL(blob);
+      $("shareImg").src = shareUrl;
+      shareReady(true);
+    }, "image/png");
+  }catch(e){ if(token === shareToken) shareReady(false); }
+}
+function shareReady(ok){
+  $("shareBtn").disabled = false;
+  $("shareBtn").textContent = ok ? "画像を保存・共有" : "文章を共有・コピー";
+}
+function shareText(){
+  const {fortune:f, text:t, round} = current;
+  return `ウエケン謹製・超科学おみくじ2027
+
+私の運勢は【${f.name}】でした！
+出現率${f.p}％／通算${round}回目
+
+スネークの一言監査
+「${t.a}」
+
+#ウエケン超科学おみくじ
+#上田後郎研究室
+https://note.com/ueda_gorou`;
+}
+$("shareBtn").addEventListener("click", async () => {
+  if(!current) return;
+  const text = shareText();
+  if(shareFile && navigator.canShare && navigator.canShare({files:[shareFile]})){
+    try { await navigator.share({files:[shareFile], text}); return; }
+    catch(e){ if(e && e.name==="AbortError") return; }
+  }
+  if(shareFile){
+    $("shareFallback").classList.remove("hidden");
+    $("shareFallback").scrollIntoView({behavior: reduced?"auto":"smooth", block:"center"});
+  } else {
+    copyShareText();
+  }
+});
+async function copyShareText(){
+  const btn = $("copyBtn");
+  try{
+    await navigator.clipboard.writeText(shareText());
+    btn.textContent = "コピーしました";
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = shareText(); document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+    btn.textContent = "コピーしました";
+  }
+  setTimeout(() => btn.textContent = "文章をコピー", 2000);
+}
+$("copyBtn").addEventListener("click", () => { if(current) copyShareText(); });
+
+/* ===== みんなの累計カウンター（任意接続） =====
+   COUNTER_API に集計サーバーのURLを設定した場合のみ有効。
+   未設定時は全体欄を隠し、外部通信は一切行わない。
+   送信するのは抽選ごとの一時IDのみ。 */
+const COUNTER_API = "https://ueken-omikuji-api.ueken-lab.workers.dev"; // 例: "https://ueken-counter.example.workers.dev"
+let counterTotal = null, counterDown = false;
+function counterRender(){
+  const box = $("counterBox");
+  if(!COUNTER_API){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  $("counterNum").textContent = counterDown ? "集計休止中"
+    : (counterTotal === null ? "―" : counterTotal.toLocaleString("ja-JP"));
+  $("counterMine").textContent = `あなたの実験回数：${state.total}回`;
+}
+function counterApply(n){
+  if(typeof n === "number" && (counterTotal === null || n > counterTotal))
+    counterTotal = n; // 古い合計に戻らない
+  counterDown = false; counterRender();
+}
+async function counterFetch(){
+  if(!COUNTER_API) return;
+  try{
+    const r = await fetch(COUNTER_API + "/count", {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    counterApply((await r.json()).total);
+  }catch(e){ counterDown = true; counterRender(); }
+}
+async function counterPost(){
+  if(!COUNTER_API) return;
+  const id = (crypto.randomUUID ? crypto.randomUUID()
+    : Date.now() + "-" + Math.random().toString(36).slice(2));
+  for(let attempt = 0; attempt < 2; attempt++){
+    try{
+      const r = await fetch(COUNTER_API + "/draw", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({id})});
+      if(!r.ok) throw new Error(r.status);
+      counterApply((await r.json()).total);
+      return;
+    }catch(e){ /* 同じIDで一度だけ再送 */ }
+  }
+  counterDown = true; counterRender();
+}
+counterRender(); counterFetch();
+</script>
+</body>
+</html>
