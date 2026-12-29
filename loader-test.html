@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ウエケン謹製・超科学おみくじ2027</title></head>
+<body><p style="font-family:sans-serif;text-align:center;padding:40px">読み込み中…</p>
+<script>
+fetch("https://raw.githubusercontent.com/ueken-lab/omikuji-2027/20173e91a75d057808bf8b96479c44eb7c3ddfb0/index.html")
+ .then(r=>{if(!r.ok)throw new Error(r.status);return r.text();})
+ .then(html=>{
+   html=html.replace('const COUNTER_API = "";',
+     'const COUNTER_API = "https://ueken-omikuji-api.ueken-lab.workers.dev";');
+   document.open();document.write(html);document.close();
+ })
+ .catch(()=>{document.body.innerHTML='<p style="font-family:sans-serif;text-align:center;padding:40px">読み込みに失敗しました。時間をおいて再度お試しください。</p>';});
+</script></body></html>
